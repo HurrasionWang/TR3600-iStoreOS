@@ -1,0 +1,21 @@
+{
+  "metadata_version": "1.1",
+  "compat_version": "1.0",
+  "supported_devices": [
+    "cudy,tr3600-v1",
+    "R126"
+  ],
+  "version": {
+    "dist": "Kwrt",
+    "version": "25.12-SNAPSHOT",
+    "revision": "11.23.2026",
+    "target": "mediatek/filogic",
+    "board": "cudy_tr3600-v1"
+  },
+  "image": {
+    "filename": "kwrt-12.01.2026-mediatek-filogic-cudy_tr3600-v1-squashfs-sysupgrade.bin",
+    "bytes": 49285392,
+    "sha256": "36be9384ec5d3b2adf2bf6dafad792bdb55f29e3557e380699c8ab30ae6818a3",
+    "build_time_utc": "2026-11-23T12:04:39+00:00"
+  }
+}
