@@ -1,41 +1,3 @@
-From caa2aae3d150d293c200ce23373d248a89dd7807 Mon Sep 17 00:00:00 2001
-From: Chukun Pan <amadeus@jmu.edu.cn>
-Date: Tue, 8 Sep 2026 18:16:01 +0800
-Subject: [PATCH 1/2] mediatek: add Cudy TR3600 v1 support
-
-Hardware specification:
-  SoC: MediaTek MT7987B 2x A53
-  Flash: ESMT F50L2G41XA 256MB
-  RAM: M16U4G16256A DDR4 512MB
-  Ethernet: 2x 2.5G LAN / WAN
-  WiFi: MT7990AN + MT7976CN
-  LED: Status (red / white)
-  Button: Reset, Mode
-  USB: 1x USB-A 3.0
-  Power: PD / 5V 3A
-
-MAC addresses map:
-   LAN D4:xx:xx:xx:xx:C1
-   WAN D4:xx:xx:xx:xx:C2
-   2G  D4:xx:xx:xx:xx:C1
-   5G  D4:xx:xx:xx:xx:C3
-
-Flash instructions:
-  1. Update the intermediate firmware [1] on the upgrade page.
-  2. Upload sysupgrade.bin to perform the upgrade.
-
-[1] https://www.cudy.com/cdn/shop/files/Develop_files_for_TR3600.zip
-
-Signed-off-by: Chukun Pan <amadeus@jmu.edu.cn>
----
- .../uboot-envtools/files/mediatek_filogic     |  13 +-
- .../lib/preinit/05_set_preinit_iface          |   1 +
- .../mediatek/dts/mt7987b-cudy-tr3600-v1.dts   | 237 ++++++++++++++++++
- .../filogic/base-files/etc/board.d/02_network |   1 +
- target/linux/mediatek/image/filogic.mk        |  19 ++
- 5 files changed, 265 insertions(+), 6 deletions(-)
- create mode 100644 target/linux/mediatek/dts/mt7987b-cudy-tr3600-v1.dts
-
 diff --git a/package/boot/uboot-tools/uboot-envtools/files/mediatek_filogic b/package/boot/uboot-tools/uboot-envtools/files/mediatek_filogic
 index fac81e7d69aaef..9a1e5b39617946 100644
 --- a/package/boot/uboot-tools/uboot-envtools/files/mediatek_filogic
@@ -405,20 +367,6 @@ index 112b1decedcda7..49f5aac2d66cba 100644
  define Device/cudy_wr3000-v1
    DEVICE_VENDOR := Cudy
    DEVICE_MODEL := WR3000
-
-From 8bfda6a6632bdf06bff4015b2f97af42e5813192 Mon Sep 17 00:00:00 2001
-From: Chukun Pan <amadeus@jmu.edu.cn>
-Date: Wed, 9 Sep 2026 18:05:06 +0800
-Subject: [PATCH 2/2] wifi-scripts: iwinfo: add definition for MT7990
-
-Add iwinfo output for MT7990E devices.
-Fix capitalization and clean up whitespace.
-
-Signed-off-by: Chukun Pan <amadeus@jmu.edu.cn>
----
- .../wifi-scripts/files-ucode/usr/share/wifi_devices.json   | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/wifi_devices.json b/package/network/config/wifi-scripts/files-ucode/usr/share/wifi_devices.json
 index 7c46dfc86f5b8e..24664f9f5cfc0b 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/wifi_devices.json

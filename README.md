@@ -15,7 +15,7 @@
 整理包 SHA-256
 
 ```text
-ec0639f5ea42c346a5a3a305054da352656e89385833ba63e9ef661c677e1326
+38e057d96285ad4345aaba7a6df12630938107dd81707974ec96c781d0c72452
 ```
 
 ## 文件和源码位置
@@ -45,15 +45,16 @@ python3 extract.py kwrt-12.01.2026-mediatek-filogic-cudy_tr3600-v1-squashfs-sysu
 
 `verified-source/` 收录与固件中安装文件按 SHA-256 完全吻合的上游可读文件。每个组件的 `matches.tsv` 都记录上游路径、固件路径、软件包和哈希。覆盖的是能找到完全一致的文件，其余固件内文件可用解包脚本查看。
 
-- Vantage 共 146 项，来自 [v1.3.1 的提交](https://github.com/anothaDev/luci-theme-vantage/tree/ad03ef833f2b2c9c449d4aee4c108980fd33bed0)。
+- Vantage 共 146 项，来自 v1.3.1 的提交 `ad03ef833f2b2c9c449d4aee4c108980fd33bed0`。
 - iStore 共 12 项，来自 [已核对的上游提交](https://github.com/istoreos/istore/tree/a97ace34f2da358a015b094d326bba2697697f2e)。
 
 ## 上游来源
 
+板级补丁以代码差异提供，可用 `git apply`。各组件的许可证随整理包提供。
+
 Kwrt 补丁、构建流程和许可文件取自公开的 `25.12` 分支提交 `5128eac18c159d06add7f0d21f61992a70a2e71e`。该提交用于追溯公开资料，尚未核实它与这个 BIN 的逐项构建对应关系。编译后的内核、驱动和 ELF 并不包含完整的原始 C/C++ 工程。分析清单可以帮助按软件包查找源码，当前材料无法复现同一份 BIN。
 
-- [Kwrt 公开分支快照](https://github.com/kiddin9/Kwrt/tree/5128eac18c159d06add7f0d21f61992a70a2e71e)
+- [Kwrt 项目站点](https://openwrt.ai/)
 - [OpenWrt 25.12 上游分支](https://github.com/openwrt/openwrt/tree/openwrt-25.12)
 - [LuCI 上游](https://github.com/openwrt/luci)
 - [iStore 上游](https://github.com/istoreos/istore)
-- [Vantage 上游](https://github.com/anothaDev/luci-theme-vantage)
